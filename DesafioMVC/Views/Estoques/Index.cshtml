@@ -1,0 +1,30 @@
+﻿@model IEnumerable<Produto>
+<h2 class="text-white">Gestão de Estoque</h2>
+
+@if (TempData["AlertaMinimo"] != null)
+{
+    <div class="alert alert-warning">@TempData["AlertaMinimo"]</div>
+}
+
+<table class="table table-warning table-hover">  
+    <thead class="table-light">
+        <tr><th>Produto</th><th>Categoria</th><th>Atual</th><th>Mínimo</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr class="@(p.QuantidadeAtual < p.EstoqueMinimo ? "table-warning" : "")">
+                <td>@p.Nome</td>
+                <td>@p.Categoria</td>
+                <td>@p.QuantidadeAtual</td>
+                <td>@p.EstoqueMinimo</td>
+                <td>
+                    <a asp-action="Movimentar" asp-route-id="@p.Id">Movimentar</a> |
+                    <a asp-action="Historico" asp-route-id="@p.Id">Histórico</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Home" asp-action="Dashboard" class="btn btn-outline-light">Voltar</a>

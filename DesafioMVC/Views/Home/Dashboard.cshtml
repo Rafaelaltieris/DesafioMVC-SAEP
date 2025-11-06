@@ -1,0 +1,18 @@
+﻿    @model IEnumerable<Produto>
+<h2>Bem-vindo, @ViewBag.UserName</h2>
+
+<nav>
+    <a asp-controller="Produtos" asp-action="Index">Cadastro de Produto</a> |
+    <a asp-controller="Estoques" asp-action="Index">Gestão de Estoque</a> |
+    <form method="post" asp-area="Identity" asp-page="/Account/Logout">
+        <button type="submit">Logout</button>
+    </form>
+</nav>
+
+@if (((List<string>)ViewBag.AbaixoMinimo).Any())
+{
+    <div class="alert alert-warning">
+        <strong>⚠️ Atenção:</strong> Estoque abaixo do mínimo para:     
+        @string.Join(", ", (List<string>)ViewBag.AbaixoMinimo)
+    </div>
+}

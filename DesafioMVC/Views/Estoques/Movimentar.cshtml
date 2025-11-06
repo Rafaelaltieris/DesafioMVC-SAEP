@@ -1,0 +1,30 @@
+﻿@model Estoque
+<h3>Movimentar: @ViewBag.ProdutoNome</h3>
+
+<form asp-action="Movimentar" method="post">
+    <input type="hidden" asp-for="ProdutoId" />
+
+    <div>
+        <label>Tipo</label>
+        <select asp-for="Tipo" class="form-control">
+            <option value="1">Entrada</option>
+            <option value="2">Saída</option>
+        </select>
+        <span asp-validation-for="Tipo" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Quantidade</label>
+        <input asp-for="Quantidade" class="form-control" />
+        <span asp-validation-for="Quantidade" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Data</label>
+        <input asp-for="DataMovimentacao" type="date" class="form-control" />
+        <span asp-validation-for="DataMovimentacao" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Salvar</button>
+    <a asp-action="Index" class="btn btn-secondary mt-2">Voltar</a>
+</form>

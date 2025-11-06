@@ -1,0 +1,23 @@
+﻿@model IEnumerable<Estoque>
+@{
+    var p = (Produto)ViewBag.Produto;
+}
+<h3>Histórico — @p.Nome</h3>
+
+<table class="table">
+    <thead><tr><th>Tipo</th><th>Qtd</th><th>Data</th><th>Responsável</th><th>RegistradoEm(UTC)</th></tr></thead>
+    <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td>@m.Tipo</td>
+                <td>@m.Quantidade</td>
+                <td>@m.DataMovimentacao</td>
+                <td>@m.ResponsavelUserName</td>
+                <td>@m.RegistradoEm</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Voltar</a>
